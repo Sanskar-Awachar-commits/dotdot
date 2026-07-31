@@ -25,6 +25,6 @@ This project requires Python and the `psutil` library.
 Simply open your terminal in any directory and type:
 ```bash
 dotdot
-
+```
 * **If installed in PATH:** The utility will prompt you to select a style, apply it instantly, and automatically configure your shell settings so that your selection persists permanently in all future terminal windows.
 * **If run locally (Not in PATH):** The utility changes the prompt for the current terminal session only.
