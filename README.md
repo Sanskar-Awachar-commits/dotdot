@@ -1,30 +1,127 @@
-# DotDot: Terminal Prompt Shortener
+# dotdot: Terminal Prompt Shortener
 
-A lightweight, interactive utility to clean up and shorten your Windows command line prompts. Works natively with both **Command Prompt (CMD)** and **PowerShell**.
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?style=flat-square)](https://github.com/Sanskar-Awachar-commits/dotdot/releases)
+[![Build Status](https://github.com/Sanskar-Awachar-commits/dotdot/actions/workflows/release.yml/badge.svg)](https://github.com/Sanskar-Awachar-commits/dotdot/actions/workflows/release.yml)
+[![License](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.8+-blue.svg?style=flat-square)](https://www.python.org/)
+
+A lightweight, interactive utility to clean up and shorten your terminal command prompts. Works natively with **Command Prompt (CMD)**, **PowerShell / Pwsh**, **Bash**, and **Zsh**.
+
+---
 
 ## Features
-* Auto-detects CMD or PowerShell.
-* Gives you multiple prompt styles (Minimalist, Double-Line, Drive + Ellipsis).
-* Easy reset to Windows defaults.
-* **Automatic Persistence:** Saves your preferred style permanently across terminal restarts and computer reboots if installed to your system PATH.
-* **Zero-Config Sharing:** Works immediately on the current session if run locally outside the system PATH.
 
-## Installation & Setup
+- **Multi-Shell Detection:** Automatically detects CMD, PowerShell, Bash, and Zsh.
+- **Multiple Prompt Styles:** Choose between shortened ellipsis paths, two-line prompts, minimalist arrows, or original defaults.
+- **Automatic Persistence:** Automatically configures your shell profiles (`$PROFILE`, CMD `AutoRun`, `~/.bashrc`, `~/.zshrc`) so your prompt choice persists permanently across restarts.
+- **Zero-Config Standalone Executable:** Precompiled cross-platform standalone binaries with zero runtime dependencies.
+- **`fetchd` Ecosystem Compatible:** Seamlessly synced and updated via [fetchd](https://github.com/Sanskar-Awachar-commits/fetchd).
 
-This project requires Python and the `psutil` library. 
+---
 
-1. Install the requirement:
-   ```bash
-   pip install psutil
+## Prompt Styles
 
-2. **Add to PATH (Recommended for Persistence):** 
-   Add the folder containing this repository to your Windows Path environment variable. This allows you to run the tool globally from any directory and enables automatic prompt persistence across reboots.
+| Style | Description | Example Preview |
+|---|---|---|
+| **1) Shortened (Default)** | Drive letter + Ellipsis + Current directory name | `C:\...\my-project> ` |
+| **2) Two-Line** | Full path on top line, input arrow on bottom | `PS C:\Projects\my-project`<br>`> ` |
+| **3) Minimalist** | Clean single arrow | `> ` |
+| **4) Default Reset** | Reset back to system/shell default prompt | `C:\Projects\my-project> ` |
+
+---
+
+## Installation
+
+### 1. Via fetchd (Recommended)
+
+Add `dotdot` to your `~/.config/fetchd/config.json`:
+
+```json
+{
+  "repo": "Sanskar-Awachar-commits/dotdot",
+  "binary_name": "dotdot",
+  "env": true
+}
+```
+
+Then run:
+```bash
+fetchd
+```
+
+---
+
+### 2. Standalone Binaries (GitHub Releases)
+
+Download the latest precompiled binary from [Releases](https://github.com/Sanskar-Awachar-commits/dotdot/releases/latest):
+
+**Windows (PowerShell):**
+```powershell
+Invoke-WebRequest -Uri https://github.com/Sanskar-Awachar-commits/dotdot/releases/latest/download/dotdot-windows.exe -OutFile dotdot.exe
+.\dotdot.exe
+```
+
+**Linux / macOS:**
+```bash
+curl -fsSL -o dotdot https://github.com/Sanskar-Awachar-commits/dotdot/releases/latest/download/dotdot-linux
+chmod +x dotdot
+./dotdot
+```
+*(On macOS, use `dotdot-macos`)*
+
+---
+
+### 3. One-Line Installer Script
+
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/Sanskar-Awachar-commits/dotdot/main/install.ps1 | iex
+```
+
+**Linux / macOS:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/Sanskar-Awachar-commits/dotdot/main/install.sh | bash
+```
+
+---
+
+### 4. From Source
+
+```bash
+git clone https://github.com/Sanskar-Awachar-commits/dotdot.git
+cd dotdot
+pip install psutil
+python dotdot.py
+```
+
+---
 
 ## Usage
 
-Simply open your terminal in any directory and type:
+Simply run `dotdot` from any terminal:
+
 ```bash
+# Interactive menu
 dotdot
+
+# Non-interactive: Apply specific style (1-4)
+dotdot --style 1
+
+# Check current configuration and persistence status
+dotdot --status
+
+# Explicitly target a specific shell
+dotdot --shell powershell --style 2
+
+# Install / update shell persistence hooks
+dotdot --install
+
+# Display version
+dotdot --version
 ```
-* **If installed in PATH:** The utility will prompt you to select a style, apply it instantly, and automatically configure your shell settings so that your selection persists permanently in all future terminal windows.
-* **If run locally (Not in PATH):** The utility changes the prompt for the current terminal session only.
+
+---
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
