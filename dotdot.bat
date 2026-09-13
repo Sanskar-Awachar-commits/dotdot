@@ -1,20 +1,19 @@
 @echo off
-if "%1"=="--load" (
-    if not "%CMD_PROMPT_STYLE%"=="" (
-        if "%CMD_PROMPT_STYLE%"=="1" prompt %%CD:~0,3%%...$M$G
-        if "%CMD_PROMPT_STYLE%"=="2" prompt $P$_$G
-        if "%CMD_PROMPT_STYLE%"=="3" prompt $G
-        if "%CMD_PROMPT_STYLE%"=="4" prompt
-    )
-    exit /b 0
+setlocal enabledelayedexpansion
+
+set "EXE_PATH=%~dp0dotdot.exe"
+set "PY_PATH=%~dp0dotdot.py"
+
+if exist "%EXE_PATH%" (
+    "%EXE_PATH%" %*
+) else if exist "%PY_PATH%" (
+    python "%PY_PATH%" %*
 )
 
-if exist "%~dp0dotdot.exe" (
-    "%~dp0dotdot.exe" %*
-) else (
-    python "%~dp0dotdot.py" %*
-)
-
-if exist temp_prompt.bat (
-    call temp_prompt.bat
+if exist "%USERPROFILE%\.dotdot" (
+    set /p DOT_STYLE=<"%USERPROFILE%\.dotdot"
+    if "!DOT_STYLE!"=="1" prompt $M...$G
+    if "!DOT_STYLE!"=="2" prompt $P$_$G
+    if "!DOT_STYLE!"=="3" prompt $G
+    if "!DOT_STYLE!"=="4" prompt
 )
