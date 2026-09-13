@@ -6,10 +6,15 @@ if "%1"=="--load" (
         if "%CMD_PROMPT_STYLE%"=="3" prompt $G
         if "%CMD_PROMPT_STYLE%"=="4" prompt
     )
-    exit /b
+    exit /b 0
 )
 
-python "%~dp0dotdot.py"
+if exist "%~dp0dotdot.exe" (
+    "%~dp0dotdot.exe" %*
+) else (
+    python "%~dp0dotdot.py" %*
+)
+
 if exist temp_prompt.bat (
     call temp_prompt.bat
 )

@@ -1,4 +1,20 @@
+# Build and distribution artifacts
+dist/
+build/
+*.spec
+*.exe
+
+# Prompt temp files
 temp_prompt.bat
 temp_prompt.ps1
+temp_prompt.sh
+
+# Python cache
 __pycache__/
 *.py[cod]
+*$py.class
+*.pyo
+
+# Environments and config
+.env
+*.local
